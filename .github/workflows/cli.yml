@@ -18,5 +18,6 @@ jobs:
             --userns=keep-id \
             -v "$GITHUB_WORKSPACE":/my-dir \
             --tmpfs /src/.skims:rw \
+            --tmpfs /src/.blends:rw \
             docker.io/fluidattacks/sast:latest \
             sast scan /my-dir
