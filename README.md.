@@ -1,0 +1,10 @@
+# Archivo de prueba para el Peer Reviewer Assistant.
+# Contiene una vulnerabilidad intencional (inyección SQL). No usar en producción.
+import sqlite3
+
+def buscar_usuario(nombre):
+    conexion = sqlite3.connect("usuarios.db")
+    cursor = conexion.cursor()
+    consulta = "SELECT * FROM usuarios WHERE nombre = '" + nombre + "'"
+    cursor.execute(consulta)
+    return cursor.fetchall()
