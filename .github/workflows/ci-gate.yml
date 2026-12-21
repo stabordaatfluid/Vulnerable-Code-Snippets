@@ -1,0 +1,24 @@
+name: Fluid Attacks CI Gate
+
+# ¿CUÁNDO se ejecuta? Al subir cambios o abrir un PR hacia la rama principal (master en este fork)
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+jobs:
+  ci-gate:
+    runs-on: ubuntu-latest
+    # ¿CON QUÉ se ejecuta? Con la imagen oficial del CI Gate (agente "forces")
+    container:
+      image: fluidattacks/forces:latest
+      env:
+        # El token se lee desde el secreto TOKENF (Settings → Secrets and variables → Actions)
+        tokenf: ${{ secrets.TOKENF }}
+    steps:
+      # Modo tolerante: sin --strict el CI Gate analiza y reporta a la plataforma,
+      # pero NO rompe el pipeline. Para pasar a modo estricto más adelante, usar por ejemplo:
+      #   forces --token ${tokenf} --strict --breaking 7
+      - name: Run CI Gate (modo tolerante)
+        run: forces --token ${tokenf}

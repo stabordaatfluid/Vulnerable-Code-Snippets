@@ -1,22 +1,21 @@
-name: Standalone CLI
-on: [push, pull_request]
+name: Fluid Attacks CLI
+
+on: [pull_request]
+
 jobs:
-  machineStandalone:
+  cli:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Create SAST config
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Descargar la imagen del escáner
+        run: podman pull docker.io/fluidattacks/sast:latest
+
+      - name: Ejecutar el escaneo SAST
         run: |
-          cat > fluidattacks_sast_config.yaml <<'EOF'
-          working_dir: /project
-          strictness_threshold: low
-          sast:
-            include:
-              - .
-          EOF
-      - name: Run Fluid Attacks SAST
-        run: |
-          docker run --rm \
-            -v ${{ github.workspace }}:/project \
-            fluidattacks/sast:latest \
-            sast scan /project/fluidattacks_sast_config.yaml
+          podman run --rm \
+            --userns=keep-id \
+            -v "$GITHUB_WORKSPACE":/src \
+            docker.io/fluidattacks/sast:latest \
+            sast scan /src
