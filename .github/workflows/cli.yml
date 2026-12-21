@@ -1,9 +1,9 @@
-name: Fluid Attacks SAST
+name: Fluid Attacks CLI
 
 on: [pull_request]
 
 jobs:
-  sast:
+  cli:
     runs-on: ubuntu-latest
     steps:
       - name: Descargar el código
